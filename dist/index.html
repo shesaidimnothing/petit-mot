@@ -1,0 +1,198 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Petit Mot • Learn French</title>
+<script src="theme.js"></script><style>
+*{box-sizing:border-box}body{margin:0;background:#fffdf9;color:#202345;font:16px/1.55 Arial,sans-serif}header,nav,section,.row,.tabs{display:flex;align-items:center}header,main{width:min(94%,990px);margin:auto}header{justify-content:space-between;height:88px}body:before{content:'';position:absolute;top:87px;width:100%;border-bottom:1px solid #e8e6e2}button,input{font:inherit;color:inherit}button{background:none;border:none;cursor:pointer;padding:9px 16px;font-weight:600;font-size:15px;border-radius:30px}button:hover,.on{background:#eeefff;color:#394eca}#brand,h1,h2{font-family:Georgia,serif;letter-spacing:-.045em;margin:0}#brand{color:#344dcc;font-size:30px;padding:0}#brand i{color:#ed554c}main{padding:38px 0 80px}section{background:#e5e8ff;border-radius:26px;padding:40px 5%;position:relative;overflow:hidden}small{font:bold 12px Arial;letter-spacing:1.6px;color:#4052bf}h1{font-size:clamp(38px,5vw,62px);line-height:1.13;margin:12px 0}p{margin:8px 0 24px;color:#505373}section div{max-width:60%;z-index:1}.primary{background:#394ecd;color:white;padding:13px 25px}.primary:hover{background:#263798;color:white}section svg{position:absolute;right:3%;height:100%;width:40%}h2{font-size:34px}.tabs{justify-content:space-between;margin:34px 0 18px}.tabs nav{background:#f2f1ee;padding:4px;border-radius:30px}.tabs .on{background:white;box-shadow:0 1px 5px #23234519}.row{width:100%;text-align:left;border-top:1px solid #e8e6e2;border-radius:0;padding:17px 6px;gap:18px;font-size:18px}.icon{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;font:bold 21px Georgia;color:#373d77}.row span:last-child{margin-left:auto;color:#666984;font-size:15px}em{display:block;font:normal 14px Arial;color:#676980;margin-top:5px}article{max-width:710px;margin:auto}article h1{font-size:44px}article p{font-size:18px}form,aside{background:#eeefff;padding:24px;border-radius:18px;margin:20px 0}input{width:100%;padding:13px;border:1px solid #c5c6db;border-radius:10px;margin:14px 0}progress{width:100%;accent-color:#4050ce}aside{background:#ffefd9}
+@media(max-width:680px){header,.tabs{flex-direction:column;height:auto;gap:10px;padding:10px 0}body:before{display:none}main{width:92%;padding-top:8px}button{font-size:14px;padding:9px 11px}section{padding:24px 6%}section div{max-width:100%}section svg{height:130px;bottom:0;right:-2%}section p{width:65%}.tabs{margin:12px 0}.row{gap:10px;font-size:16px}.icon{flex-shrink:0;width:42px;height:42px}.row span:last-child{font-size:12px}}
+</style>
+<header><button id=brand onclick="home()"><span class="flag" aria-hidden="true"></span>Petit Mot</button><nav id=menu></nav><button id="theme-toggle" aria-pressed="false">Dark mode</button></header><main id=app></main>
+<template id=art>
+<svg viewBox="0 0 360 310" aria-hidden=true>
+<ellipse cx="187" cy="279" rx="103" ry="10" fill="#c7cdf7"/>
+<g fill="none" stroke="#212345" stroke-width="5" stroke-linecap="round"><path d="M165 218l-16 51h-16m65-51 18 51h15M137 164Q91 186 78 132m145 46q43 5 54-35M78 132l-10-4m10 4 2-12m197 23 10-7m-10 7-2-12"/></g>
+<g transform="rotate(13 180 150)" stroke="#212345" stroke-width="3.5">
+<rect x="129" y="37" width="109" height="210" rx="55" fill="#ffbe63"/>
+<rect x="131" y="38" width="95" height="201" rx="48" stroke="none" fill="#ffda91"/>
+<path d="M131 96q36-29 65-19-24 0-66 37M132 190q34-30 70-26-42 14-71 41M144 224q29-25 55-22-21 7-45 30" fill="#ed9847" stroke="none"/>
+<path d="M140 69Q86 48 162 25Q224 4 237 48Q248 70 219 68Z" fill="#3754d6"/><path d="M184 23q-6-12 8-15" stroke-width="7" fill="none"/><path d="M134 69q46-14 91-1" stroke-width="10"/>
+<g fill="#212345"><ellipse cx="161" cy="112" rx="3" ry="6"/><ellipse cx="207" cy="112" rx="3" ry="6"/></g><path d="M174 120q10 16 21 0" fill="none"/>
+<g fill="#ff9078" stroke="none"><ellipse cx="148" cy="124" rx="10" ry="6"/><ellipse cx="218" cy="124" rx="10" ry="6"/></g>
+<path d="M222 151q48-29 78-14l-13 12 13 14-73 2q49 1 57 29l-20-2-5 12-42-42Z" fill="#fa5548"/>
+<path d="M128 143q56 14 110-5l4 19q-52 23-116 5Z" fill="#fa5548"/></g>
+<path d="M75 82C27 61 63 36 75 58 86 31 119 55 75 82" fill="#f35a52"/>
+<path id="star" d="M0-20Q2-2 16 0Q2 2 0 20Q-2 2-16 0Q-2-2 0-20" transform="translate(302 73)" fill="#4054ca"/><use href="#star" x="-221" y="150"/><use href="#star" transform="translate(93 192) scale(.7)"/>
+</svg></template>
+<script>
+const levels=['Beginner','Intermediate','Advanced'],data=`Greetings & introductions|Speaking|Say hello and introduce yourself in French.|Bonjour works throughout the day. Use salut with friends. Je m’appelle literally means “I call myself.” Link the m directly to appelle and leave the final e silent.|Bonjour, je m’appelle Léa.|Hello, my name is Léa.|Salut, comment tu t’appelles ?|Hi, what’s your name?|Hello, my name is Paul.|Bonjour, je m’appelle Paul.|Greet each other and ask for a name. Answer with your real name, then swap roles.
+Numbers 0–100|Numbers|Count out loud and say your age.|Start with zéro, un, deux, trois, quatre, cinq, six, sept, huit, neuf, dix. Then onze, douze, treize, quatorze, quinze, seize, dix-sept, dix-huit, dix-neuf. Build from vingt, trente, quarante, cinquante and soixante. In France, 70 is 60 + 10, 80 is 4 × 20 and 90 is 80 + 10. Cent means 100.|J’ai vingt et un ans.|I’m 21 years old.|Soixante-dix, quatre-vingts, quatre-vingt-dix.|70, 80, 90.|Write 42 in words.|quarante-deux|Take turns saying prices. Write down what you hear.
+Être & avoir|Verbs|Talk about who you are and what you have.|In order of je, tu, il/elle, nous, vous, ils/elles, être takes suis, es, est, sommes, êtes, sont. Avoir takes ai, as, a, avons, avez, ont. Use avoir for age and hunger.|Je suis ici.|I’m here.|Nous avons faim.|We’re hungry.|You are here. (informal singular)|Tu es ici.|Describe your mood and guess whether your partner is hungry.
+Articles & gender|Grammar|Pick the right word for “a” and “the”.|Learn each noun with its article. Un and le go with masculine nouns, une and la with feminine ones. Le and la become l’ before a vowel sound. Use les for both plurals.|Un livre, le livre.|A book, the book.|Une table, la table.|A table, the table.|the books|les livres|Point to a table and a book. Name each with both articles.
+Present tense|Conjugation|Build sentences with regular -er verbs.|Drop -er from parler and add -e, -es, -e, -ons, -ez, -ent in subject order. Je parle, tu parles, elle parle and ils parlent sound alike. Keep the subject audible.|Nous parlons français.|We speak French.|Vous parlez anglais.|You speak English.|They speak French. (ils)|Ils parlent français.|Swap parler for aimer (to like) and talk about music.
+A first text message|Writing|Write a short invitation to someone you like.|Use tu with someone close. A statement becomes a casual question when your pitch rises. Write a space before the question mark in standard French typography.|Tu es libre ce soir ?|Are you free tonight?|On prend un café ?|Shall we have coffee?|Are you free tomorrow? (demain)|Tu es libre demain ?|Write a two-line invite. Reply with Oui, avec plaisir !
+At the café|Speaking|Order politely and ask for the bill.|Je voudrais softens a request. Use vous with the server. In voudrais, the final s is silent and ais sounds like the vowel in bed.|Je voudrais un thé.|I’d like a tea.|L’addition, s’il vous plaît.|The bill, please.|I’d like a coffee.|Je voudrais un café.|Play server and customer. Change the drink and ask the price.
+A finished action|Conjugation|Tell someone what you did yesterday.|For many verbs, form the passé composé with present avoir and a past participle. Regular -er becomes -é. Some movement verbs use être and agree with the subject.|J’ai dansé hier.|I danced yesterday.|Elle est arrivée tard.|She arrived late.|We danced yesterday. (nous)|Nous avons dansé hier.|List three things you did yesterday. Ask Et toi ?
+Setting the scene|Grammar|Combine background details with a past event.|For the imparfait, remove -ons from the present nous form and add -ais, -ais, -ait, -ions, -iez, -aient. Use it for ongoing background. Switch to passé composé for a completed event.|Il pleuvait.|It was raining.|Je dormais quand tu as appelé.|I was sleeping when you called.|It was raining when you called. (tu)|Il pleuvait quand tu as appelé.|Invent a scene and have your partner interrupt it with an event.
+Object pronouns|Grammar|Avoid repeating a noun in conversation.|Put le, la or les before the conjugated verb to replace a direct object. Before a vowel, le and la shorten to l’. With an infinitive, place the pronoun before the verb it belongs to.|Je la connais.|I know her.|Je veux les voir.|I want to see them.|I know them.|Je les connais.|Ask Tu connais mes amis ? Answer without repeating mes amis.
+Future plans|Verbs|Share what you’re going to do next.|Conjugate aller (vais, vas, va, allons, allez, vont), then keep the next verb in its infinitive form. Put ne and pas around aller to cancel a plan.|Je vais sortir.|I’m going out.|On ne va pas sortir.|We aren’t going out.|We’re going to dance. (nous)|Nous allons danser.|Plan a weekend together and cancel one activity.
+A friendly email|Writing|Connect your ideas in a short note.|Open with Salut and a name. Use parce que for a reason and donc for a result. Close with À bientôt. Keep accents on capitals.|Je reste ici parce que je travaille.|I’m staying here because I’m working.|Je travaille, donc je reste ici.|I’m working, so I’m staying here.|I’m staying here because it’s raining.|Je reste ici parce qu’il pleut.|Write a note changing a plan. Give a reason and suggest a new date.
+Expressing doubt|Conjugation|Use the subjunctive after doubt or necessity.|After il faut que, take the present ils stem for many verbs and add -e, -es, -e, -ions, -iez, -ent. Être is irregular with sois, sois, soit, soyons, soyez, soient.|Il faut que tu sois là.|You need to be there.|Je doute qu’il vienne.|I doubt he’ll come.|We need to be there. (il faut que, nous)|Il faut que nous soyons là.|Explain two things that need to happen before a trip.
+What if…|Grammar|Imagine a different life together.|Use si plus imparfait for an unlikely condition. For its result, add imparfait endings to the future stem, usually the infinitive minus any final e. Avoid the conditional directly after si in this pattern.|Si je pouvais, je partirais.|If I could, I’d leave.|Si on avait le temps, on voyagerait.|If we had time, we’d travel.|If I could, I’d dance.|Si je pouvais, je danserais.|Finish Si je gagnais un million… and ask your partner to respond.
+Y and en|Speaking|Make your answers sound more natural.|Y often replaces a place or à plus a thing. En replaces de plus a thing or an indefinite quantity. Keep the number when you specify how many.|J’y pense.|I’m thinking about it.|J’en prends deux.|I’ll take two.|I’ll take three.|J’en prends trois.|Ask Tu veux des croissants ? Reply with a quantity and switch roles.
+Reported speech|Grammar|Retell what someone said yesterday.|After a past reporting verb, a present often shifts to imparfait and a future to conditional. Adjust pronouns and time references to match the new perspective.|Il a dit qu’il était prêt.|He said he was ready.|Elle a dit qu’elle viendrait.|She said she would come.|She said she was ready.|Elle a dit qu’elle était prête.|Say Je viendrai demain. Report it a week later using le lendemain.
+A tactful disagreement|Speaking|Challenge an idea without sounding harsh.|Acknowledge the other view first. Follow with cependant or mais. The conditional in je dirais softens your claim. Pause briefly between the two ideas.|Je vois ce que tu veux dire.|I see what you mean.|Je dirais plutôt le contraire.|I’d say the opposite instead.|I’d say the opposite. (use plutôt)|Je dirais plutôt le contraire.|Debate city life versus country life. Summarize the other view before replying.
+A persuasive paragraph|Writing|Build a case and acknowledge an objection.|Pair certes with mais to concede a point before defending your view. Bien que introduces a concession with the subjunctive. Finish with a concrete example.|Certes, c’est cher, mais c’est utile.|Granted, it’s expensive, but it’s useful.|Bien que ce soit cher, je suis pour.|Although it’s expensive, I’m in favor.|Although it’s useful, I’m against it. (bien que, contre)|Bien que ce soit utile, je suis contre.|Write four lines about free public transport. Trade paragraphs and challenge one argument.`.split('\n').map(x=>x.split('|'))
+</script>
+<style>
+header{width:min(98%,990px)}#brand{white-space:nowrap}article{max-width:740px}article h2{line-height:1.15;margin:15px 0}article h1{line-height:1.1}article button{margin:4px 2px}article .row{margin:0}article p{margin:14px 0}article progress{display:block;height:12px;margin:12px 0 25px}article form{margin:10px 0}article aside{margin:16px 0;padding:17px 22px}details,.box,.option{padding:18px;border:1px solid #dedfe9;background:white;border-radius:17px;margin:12px 0}summary{cursor:pointer;font-weight:bold}.option{display:block;width:100%;text-align:left}.chip{background:white;border:1px solid #ced2ee;border-radius:12px}.good{background:#e2f5e9}.bad{background:#ffe5dd}.answer{min-height:64px;border-bottom:2px solid #cad0ef;margin-bottom:15px}.bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}button:disabled{opacity:.5;cursor:default}#feedback:empty{display:none}audio{max-width:100%}table{width:100%;text-align:left;border-collapse:collapse}td,th{padding:7px;border-bottom:1px solid #e6e5ed}article small{line-height:1.7}textarea{width:100%;padding:14px;font:inherit;border:1px solid #ced2ee;border-radius:12px}nav{justify-content:center;flex-wrap:wrap}#menu button{padding:9px 12px}@media(max-width:680px){#menu button{font-size:14px;padding:8px}article h1{font-size:34px}article h2{font-size:28px}article form{padding:14px}article button{padding:10px}section svg{width:35%}article .row{font-size:15px}}
+</style>
+<link rel="stylesheet" href="studio.css"><script src="course.js"></script><script>
+const state=JSON.parse(localStorage.petitPath||'null')||{done:[],steps:{},errors:[],saved:[],history:{},draft:{},xp:0,level:0}
+const legacy=JSON.parse(localStorage.petitMot||'[]')
+let done=state.done,level=state.level,current=0,stage=0,mode='',queue=[],round=0,picked=[],pool=[],locked=false,rec=null
+const save=()=>localStorage.petitPath=JSON.stringify(state)
+const $=id=>document.getElementById(id)
+const btn=(label,action,cl='on')=>`<button type="button" class="${cl}" onclick="${action}">${label}</button>`
+const fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+const shuffle=a=>{a=[...a];for(let j=a.length-1;j>0;j--){let k=Math.floor(Math.random()*(j+1));[a[k],a[j]]=[a[j],a[k]]}return a}
+function page(n,html){
+if(rec?.state==='recording')rec.stop()
+window.speechSynthesis?.cancel()
+menu.innerHTML=['Lessons','Practice','Guides','Progress'].map((x,i)=>btn(x,['home()','practice()','guides()','stats()'][i],i===n?'on':'')).join('')
+app.innerHTML=html;scrollTo(0,0)}
+function home(l=level){
+level=l;state.level=l;save()
+let ids=Array.from({length:6},(_,i)=>6*l+i),i=ids.find(x=>x===state.last&&state.steps[x])??ids.find(x=>state.steps[x])??ids.find(x=>!done.includes(x))??ids[0]
+page(0,`<div class="welcome"><h2>Bonjour<span> !</span></h2><button class="points" onclick="stats()" aria-label="View progress, ${state.xp} XP">✦ &nbsp; ${state.xp} XP</button></div><section class="feature"><div><small>${levels[l].toUpperCase()} &nbsp; / &nbsp; LESSON 0${i%6+1} &nbsp; · &nbsp; 10 STEPS</small><h1>${data[i][0]}</h1><p>${data[i][2]}</p><button class=primary onclick="lesson(${i})">${done.includes(i)?'Review':state.steps[i]?'Resume':'Start'} lesson</button></div>${art.innerHTML}</section>
+<div class=tabs><h2>Your learning path</h2><nav>${levels.map((x,j)=>`<button class="${j===l?'on':''}" onclick="home(${j})">${x}</button>`).join('')}</nav></div>
+<div class="path-grid">${ids.map((x,j)=>`<button class="row lesson-card" style="--order:${j}" onclick="lesson(${x})"><span class=icon style="background:${['#ffe2d6','#dee6ff','#d7efdf','#ffedb9','#ede2ff','#ffdfeb'][j]}">${['Aa','123','V','Le','é','✎'][j]}</span><span>${data[x][0]}<em>${data[x][1]} · ${done.includes(x)?10:state.steps[x]||0}/10 steps</em></span><span>${done.includes(x)?'✓ Done':'Lesson 0'+(j+1)}</span></button>`).join('')}</div>`)}
+function speak(i,k,r){
+if(!window.speechSynthesis)return alert('Speech playback is unavailable in this browser.')
+let u=new SpeechSynthesisUtterance(data[i][k]);u.lang='fr-FR';u.rate=r;u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))alert('Check that your device has a French voice installed.')};speechSynthesis.cancel();speechSynthesis.speak(u)}
+const names=['Learn the rule','Look closer','Choose the answer','Listen for meaning','Say it aloud','Build a sentence','Write what you hear','Translate','Try it together','Recall the rule']
+function lesson(i,s=state.steps[i]||0){
+mode='';current=i;level=Math.floor(i/6);state.level=level;state.last=i;save();stage=s;render()}
+function sound(i,k){return btn('▶ Listen',`speak(${i},${k},.91)`)+btn('Slow',`speak(${i},${k},.62)`,'')}
+function example(i,k){return `<div class=box><h2 lang=fr>${data[i][k]}</h2>${data[i][k+1]}<br>${sound(i,k)}</div>`}
+function reveal(title,body){return `<details><summary>${title}</summary>${body}</details>`}
+function pin(i){state.saved=state.saved.includes(i)?state.saved.filter(x=>x!==i):[...state.saved,i];save();$('pin').textContent=state.saved.includes(i)?'★ Saved':'☆ Save'}
+function render(){
+locked=false
+let i=current,s=stage,d=data[i],n=notes[i],body='',title=names[s],next=btn('Continue','advance()','primary')
+const choices=(arr)=>shuffle(arr.map((x,j)=>btn(x,'answer('+j+')','option'))).join('')
+const audioTask=(k)=>sound(i,k)+reveal('Use text instead',d[k]+'<p>'+n[k===4?2:3]+'</p>')
+if(s===0)body=`<h2>${n[0]}</h2><p>${n[1]}</p>${reveal('Full rule & forms','<p>'+d[3]+'</p>')}${example(i,4)}${next}`
+if(s===1)body=example(i,4)+'<p>'+n[2]+'</p>'+example(i,6)+'<p>'+n[3]+'</p>'+next
+if(s===2)body='<h2>'+n[4]+'</h2><p>Choose the best fit. Compare the meaning as well as the ending.</p>'+choices(n.slice(5,8))+reveal('Hint',n[1])
+if(s===3)body='<p>Play the phrase twice. First listen for familiar sounds, then match the whole idea.</p>'+audioTask(6)+choices([d[7],d[5],data[(i+1)%18][5]])+reveal('Listening tip',n[3])
+if(s===4)body=example(i,4)+'<p>'+n[2]+'</p><p>Repeat slowly, then match the normal rhythm. Record yourself and compare the pauses and final sounds. You can also practice aloud without a microphone.</p><div class=box>'+btn('Record my voice','recordVoice()')+'<div id=voice aria-live=polite>Optional · 20 seconds max. Audio stays on this page.</div></div>'+next
+if(s===5){
+pool=shuffle(d[9].replace(/[.,!?]/g,'').split(/[- ]+/));picked=[]
+body='<p>Tap the words in order. Tap a chosen word to put it back. Punctuation comes later.</p><h2>'+d[8]+'</h2><div id=tiles></div>'+btn('Check order','answer(picked.map(j=>pool[j]).join(" "))'.replace(/"/g,"'"),'primary')+reveal('Show the pattern',n[9])}
+if(s===6||s===7)body=(s===6?'<p>Listen in short chunks and write the French phrase. Replay it as often as you need.</p>'+audioTask(4):'<h2>'+d[8]+'</h2><p>Use this lesson’s wording. Capitals and sentence punctuation are optional. Accents count.</p>')+`<form onsubmit="event.preventDefault();answer($('entry').value)"><label>Your answer in French<input id=entry required autocomplete=off spellcheck=false lang=fr></label>${[...'éèêëàâîïôùûüçœ’'].map(x=>btn(x,"insertLetter('"+x+"')",'chip')).join('')}<br><button class=primary>Check answer</button></form>`+reveal('Need a hint?',s===6?n[2]:n[9])+reveal('Compare with the model',d[s===6?4:9])
+if(s===8)body='<aside>'+d[10]+'</aside><p>Start from one example, change one detail, then respond without reading. If you’re solo, write both sides of the conversation.</p>'+example(i,6)+'<p>'+n[3]+'</p><label>My notes · saved on this browser<textarea rows=4 id=draft oninput="state.draft[current]=this.value;save()"></textarea></label>'+reveal('Self-check','Read your answer aloud. Check the subject and verb, then the accents. '+n[9])+next
+if(s===9)body='<p>One last check. Pick the version you would write for this prompt.</p><h2>'+d[8]+'</h2>'+choices([d[9],d[4],d[6]])+reveal('Review the rule',n[1])
+page(mode?1:0,`<article><div class=bar>${btn(mode?'End practice':'All lessons',mode?'practice()':'home()','')}<button id=pin onclick="pin(${i})">${state.saved.includes(i)?'★ Saved':'☆ Save'}</button></div><small>${mode||levels[level]+' · '+d[0]} &nbsp; / &nbsp; ${mode?round+1:s+1} OF ${mode?queue.length:10}</small><progress value=${mode?round+1:s+1} max=${mode?queue.length:10}></progress><h1>${title}</h1>${body}<div role=status id=feedback></div>${!mode&&s?btn('Previous step','stage--;render()',''):''}${s?reveal('Lesson reference',d[3]+'<p>'+n[1]+'</p>'):''}</article>`)
+if(s===5)tiles()
+if(s===8)$('draft').value=state.draft[i]||''
+}
+function insertLetter(c){let a=$('entry');a.setRangeText(c,a.selectionStart,a.selectionEnd,'end');a.focus()}
+function tiles(){
+let tile=j=>btn(pool[j],'toggleTile('+j+')','chip')
+$('tiles').innerHTML='<div class=answer>'+picked.map(tile).join('')+'</div><div class=box>'+pool.map((_,j)=>picked.includes(j)?'':tile(j)).join('')+'</div>'}
+function toggleTile(j){if(locked)return;picked=picked.includes(j)?picked.filter(x=>x!==j):[...picked,j];tiles()}
+const clean=s=>s.normalize('NFC').toLowerCase().replace(/[.,!?;:]/g,'').replace(/’/g,"'").replace(/\s+/g,' ').trim()
+function answer(v){
+if(locked)return
+let i=current,s=stage,d=data[i],n=notes[i],target=s===6?d[4]:d[9],ex=s===2?n[8]:s===3?n[3]:s===6?n[2]:n[9],key=i+':'+s
+let normalize=x=>s===5?clean(x).replaceAll('-',' '):clean(x)
+let ok=typeof v==='number'?v===0:normalize(v)===normalize(target)
+let msg='Try again.'
+if(!ok){
+if(!state.errors.includes(key))state.errors.push(key)
+if(typeof v==='string'){
+let a=normalize(v),b=normalize(target)
+if(fold(a)===fold(b))msg='Check your accents.'
+else{let words=b.split(' '),j=words.findIndex((w,k)=>w!==a.split(' ')[k]);msg=j<0?'There are extra words at the end.':'Check word '+(j+1)+'. It starts with “'+words[j][0]+'”.'}
+}else if(s===9)msg='That means “'+d[v===1?5:7]+'” in this lesson.'
+else if(s===3)msg='Listen again for “'+d[6].split(' ')[0]+'”.'
+}else{
+locked=true;msg='Bravo ! '+(s===2?n[5]:s===3?d[6]:target)
+if(mode)state.errors=state.errors.filter(x=>x!==key)
+let day=new Date().toDateString()
+state.history[day]=(state.history[day]||0)+1;state.xp+=5
+}
+save()
+$('feedback').innerHTML=`<aside class="${ok?'good':'bad'}"><strong>${msg}</strong><p>${ex}</p>${ok?btn((!mode&&s===9?'Finish lesson':'Continue')+' · +5 XP','advance()','primary'):''}</aside>`
+$('feedback').scrollIntoView({block:'nearest'})}
+function advance(){
+if(mode){round++;if(round===queue.length)return page(1,'<article><h1>Round complete!</h1><p>You finished '+round+' exercises. '+state.errors.length+' left in mistake review.</p>'+btn('More practice','practice()','primary')+'</article>');return question()}
+if(++stage<10){state.steps[current]=Math.max(state.steps[current]||0,stage);save();return render()}
+if(!done.includes(current))done.push(current)
+state.steps[current]=0;save()
+page(0,'<article><small>10 OF 10 STEPS</small><h1>Très bien !</h1><p>'+data[current][0]+' complete. '+notes[current][9]+'</p>'+'<div class=box>'+data[current][9]+'<br>'+sound(current,9)+'</div>'+btn(current===17?'View progress':'Next lesson',current===17?'stats()':'lesson('+(current+1)+')','primary')+btn('All lessons','home()')+'</article>')}
+async function recordVoice(){
+let el=$('voice')
+if(rec?.state==='recording'){rec.stop();return}
+let stream
+try{
+if(!window.MediaRecorder)throw Error()
+stream=await navigator.mediaDevices.getUserMedia({audio:true})
+if(!el.isConnected){stream.getTracks().forEach(t=>t.stop());return}
+let r=rec=new MediaRecorder(stream),chunks=[]
+r.ondataavailable=e=>chunks.push(e.data)
+r.onstop=()=>{stream.getTracks().forEach(t=>t.stop());el.innerHTML='<audio controls></audio>';el.firstChild.src=URL.createObjectURL(new Blob(chunks,{type:r.mimeType}))}
+r.start();el.innerHTML='Recording… '+btn('Stop','recordVoice()');setTimeout(()=>{if(r.state==='recording')r.stop()},20000)
+}catch{stream?.getTracks().forEach(t=>t.stop());el.textContent='Recording unavailable. Say it aloud, then replay the example.'}}
+function filters(action){return '<nav>'+levels.map((x,j)=>btn(x,'level='+j+';'+action+'()',level===j?'on':'')).join('')+'</nav>'}
+function practice(){
+page(1,`<article><h1>Practice</h1><p>Choose a level for a five-question round or flip through its phrases.</p>${filters('practice')}<div class=box>${['Mixed review','Grammar quiz','Listening','Word order','Dictation','Translation','Flashcards'].map((m,j)=>btn(m,'start('+j+')','row')).join('')}</div><h2>Across all levels</h2>${state.errors.length?btn('Review mistakes · '+state.errors.length,'start(7)','primary'):'<p>Missed questions appear here. Answer them in review to clear them.</p>'}${state.saved.length?btn('Saved lesson mix','start(8)'):'<p>Save a lesson with the star to practice it here.</p>'}</article>`)}
+function start(j){
+let ids=j===8?state.saved:Array.from({length:6},(_,k)=>level*6+k)
+round=0;mode=j===7?'Mistake review':'Practice'
+if(j===6){queue=shuffle(ids.flatMap(i=>[[i,4],[i,6]]));return flash()}
+queue=j===7?shuffle(state.errors).map(k=>k.split(':').map(Number)):shuffle(ids.flatMap(i=>(j>0&&j<6?[j===1?2:j+1]:[2,3,5,6,7]).map(s=>[i,s]))).slice(0,5)
+question()}
+function question(){[current,stage]=queue[round];render()}
+function flash(show=false){
+if(round===queue.length)return page(1,'<article><h1>Deck complete</h1>'+btn('More practice','practice()')+'</article>')
+let [i,k]=queue[round]
+page(1,`<article><small>FLASHCARDS · ${round+1} OF ${queue.length}</small><h1>${data[i][k]}</h1>${sound(i,k)}<div class=box>${show?'<h2>'+data[i][k+1]+'</h2><p>'+notes[i][k===4?2:3]+'</p>'+btn('Again','queue.push(queue[round++]);flash()')+btn('Got it','round++;flash()','primary'):btn('Reveal meaning','flash(true)','primary')}</div></article>`)}
+const verbs=`être suis es est sommes êtes sont
+avoir ai as a avons avez ont
+aller vais vas va allons allez vont
+parler parle parles parle parlons parlez parlent
+faire fais fais fait faisons faites font
+prendre prends prends prend prenons prenez prennent
+vouloir veux veux veut voulons voulez veulent
+pouvoir peux peux peut pouvons pouvez peuvent
+venir viens viens vient venons venez viennent
+dire dis dis dit disons dites disent
+voir vois vois voit voyons voyez voient
+savoir sais sais sait savons savez savent
+finir finis finis finit finissons finissez finissent
+devoir dois dois doit devons devez doivent
+écrire écris écris écrit écrivons écrivez écrivent`.split('\n').map(x=>x.split(' '))
+function num(x){
+let base='zéro un deux trois quatre cinq six sept huit neuf dix onze douze treize quatorze quinze seize'.split(' ')
+if(x<17)return base[x]
+if(x===100)return 'cent'
+let t=x>=80?80:x>=60?60:Math.floor(x/10)*10,u=x-t
+return ['','dix','vingt','trente','quarante','cinquante','soixante','','quatre-vingt'][t/10]+(u?((u===1||u===11)&&t!==80?' et ':'-')+num(u):t===80?'s':'')}
+function pronounce(x){if(!window.speechSynthesis)return alert('No speech playback available.');let u=new SpeechSynthesisUtterance(x);u.lang='fr-FR';u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u)}
+function guides(){
+let bank=[
+['Pronunciation · vowels, accents & linking','<p>Start with the lips. Say ee, then round your lips without moving your tongue to get French u. For ou, move the tongue back like English oo. Compare tu and tout.</p>'+btn('▶ Tu / tout',"pronounce('tu, tout')")+'<p>É is a closed vowel like the end of café. È and ê are more open, like the vowel in bed. A cedilla keeps c soft before a, o or u. Compare garçon and café.</p><p>In bon, leave the vowel nasal without a separate n. Bonne has an audible n. A usually silent final consonant sometimes links to a following vowel. In les amis, say a z between the words. Never add a linking t after et.</p>'+btn('▶ Compare',"pronounce('bon, bonne, les amis, et elle')")],
+['Numbers · 0 to 100','<p>Standard usage in France. Tap any number to hear it. Compare 61, 71, 81 and 91.</p>'+Array.from({length:101},(_,k)=>btn(k+' · '+num(k),'pronounce(num('+k+'))','chip')).join('')],
+['Verb tables · present tense','<p>Find the person first, then read across. On shares the il form. Je becomes j’ before a vowel or silent h. Tap a form to hear the subject and verb.</p>'+verbs.map(([v,...forms],i)=>reveal(v,'<table>'+forms.map((x,k)=>{let p=['je','tu','il','nous','vous','ils'][k],f=(k===0&&/^[aeéio]/.test(x)?'j’':p+' ')+x;return '<tr><td>'+p+'</td><td>'+btn('▶ '+f,"pronounce('"+f+"')")+'</td></tr>'}).join('')+'</table>')).join('')],
+['Sentence structure · questions & negatives','<p>Start with who, then action, then object. Tu aimes le café. For an informal question, raise your pitch. Tu aimes le café ? For a neutral question add Est-ce que. In formal writing invert the subject and verb with a hyphen. Aimes-tu le café ?</p><p>Add a question word before est-ce que. Où est-ce que tu habites ? asks where you live. Pourquoi asks why and quand asks when.</p><p>Wrap the conjugated verb with ne … pas. Tu n’aimes pas le café. With a helper verb, wrap only the helper. Tu n’as pas bu de café. Un, une, des and partitives usually become de after a negative verb other than être. Definite le stays le.</p>'],
+['Adjectives · agreement & position','<p>Find the noun’s gender and number. Start from the masculine singular. Often add e for feminine and s for plural. Compare un petit chat, une petite chatte and deux petites chattes. The t becomes audible in petite.</p><p>Most descriptive adjectives follow the noun, as in une voiture rouge. Some short common ones come first, as in une belle maison. Learn irregular pairs together, like beau and belle or vieux and vieille. Before a masculine singular vowel sound use bel or vieil, as in un bel arbre.</p>'],
+['Dates, time & daily routines','<p>Write day before month. Le premier mai is May 1. After that use ordinary numbers, as in le deux mai. Days and months take lowercase letters. Lundi means Monday. Le lundi often means every Monday.</p><p>Ask Quelle heure est-il ? Answer Il est une heure or Il est deux heures. Add et quart for 15 minutes and et demie for 30. Trois heures moins le quart is 2:45. For a schedule use quatorze heures quarante-cinq.</p><p>Give an appointment with à. On se voit vendredi à huit heures ? means Shall we meet Friday at eight?</p>'],
+['Past, present & future · a timeline','<p>Je mange describes the present. Je mangeais places you inside a past scene. J’ai mangé presents a completed event. J’avais mangé looks further back from another past point. Form that last tense with the imparfait of the helper plus the participle.</p><p>Je vais manger gives a plan. Je mangerai expresses a future event. For the simple future add -ai, -as, -a, -ons, -ez, -ont to the future stem. Contrast je mangerais, a conditional with an extra s, for what you would do.</p>'],
+...data.map((d,i)=>[d[0]+' · '+d[1],'<p>'+d[3]+'</p><p>'+notes[i][1]+'</p>'+example(i,4)+notes[i][2]+example(i,6)+notes[i][3]+'<aside>'+notes[i][8]+'</aside>'+btn('Open lesson','lesson('+i+')')])]
+page(2,'<article><h1>Study guides</h1><input aria-label="Search guides" placeholder="Search a topic, verb or phrase…" oninput="searchGuides(this.value)"><div id=bank>'+bank.map(([a,b])=>reveal(a,b)).join('')+'</div><p id=empty hidden>No matching guides.</p></article>')}
+function searchGuides(q){let count=0;for(let el of $('bank').children){el.hidden=!fold(el.textContent).includes(fold(q.trim()));if(!el.hidden)count++}$('empty').hidden=count>0}
+function stats(){
+let now=new Date(),today=state.history[now.toDateString()]||0,days=0
+if(!today)now.setDate(now.getDate()-1)
+while(state.history[now.toDateString()]){days++;now.setDate(now.getDate()-1)}
+page(3,`<article><h1>Your progress</h1><aside><b>${state.xp} XP · ${days} day streak · ${done.length}/18 guided lessons</b><p>Daily goal · ${today} of 5 correct answers</p><progress max=5 value=${today}></progress>Each correct check earns 5 XP. Saved in this browser.</aside>${levels.map((x,i)=>{let n=done.filter(j=>Math.floor(j/6)===i).length;return '<div class=bar><h2>'+x+'</h2>'+btn(n+' / 6 completed','home('+i+')')+'</div><progress max=6 value='+n+'></progress>'}).join('')}${btn('Practice mistakes ('+state.errors.length+')',state.errors.length?'start(7)':'practice()')}${[['Saved lessons',state.saved],['Previous course completions',legacy],['In progress',data.map((_,i)=>i).filter(i=>state.steps[i])]].map(([t,list])=>list.length?'<h2>'+t+'</h2>'+list.map(i=>btn(data[i][0],'lesson('+i+')','row')).join(''):'').join('')}</article>`)}
+home()
+</script></html>
